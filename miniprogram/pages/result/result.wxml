@@ -1,0 +1,136 @@
+<!--
+  菜谱结果页面 - result.wxml
+  功能：展示生成的菜谱或采购清单
+       支持多道菜切换查看、材料/步骤/提示分区展示
+-->
+
+<view class="container">
+  <!-- ==================== 菜谱模式展示 ==================== -->
+  <block wx:if="{{resultData.recipes && resultData.recipes.length > 0}}">
+    <!-- 菜品切换 Tab -->
+    <view class="dish-tabs" wx:if="{{resultData.recipes.length > 1}}">
+      <view
+        class="dish-tab {{currentDishIndex === index ? 'dish-tab-active' : ''}}"
+        wx:for="{{resultData.recipes}}"
+        wx:key="index"
+        bindtap="switchDish"
+        data-index="{{index}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <!-- 当前菜品详情 -->
+    <view class="card" wx:if="{{currentDish}}">
+      <!-- 菜名和基本信息 -->
+      <view class="dish-header">
+        <text class="dish-name">{{currentDish.name}}</text>
+        <view class="dish-meta">
+          <text class="meta-item" wx:if="{{currentDish.cooking_time}}">
+            ⏱ {{currentDish.cooking_time}}
+          </text>
+          <text class="meta-item" wx:if="{{currentDish.difficulty}}">
+            📊 {{currentDish.difficulty}}
+          </text>
+          <text class="meta-item" wx:if="{{currentDish.total_calories}}">
+            🔥 {{currentDish.total_calories}}
+          </text>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 所需材料 -->
+      <view class="section">
+        <text class="section-title">所需材料</text>
+        <view class="ingredient-list">
+          <view
+            class="ingredient-item"
+            wx:for="{{currentDish.ingredients}}"
+            wx:key="index"
+          >
+            <text class="ingredient-dot"></text>
+            <text class="ingredient-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 制作步骤 -->
+      <view class="section">
+        <text class="section-title">制作步骤</text>
+        <view class="step-list">
+          <view
+            class="step-item"
+            wx:for="{{currentDish.steps}}"
+            wx:key="index"
+          >
+            <view class="step-number">{{index + 1}}</view>
+            <text class="step-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 小贴士 -->
+      <view class="tips-section" wx:if="{{currentDish.tips}}">
+        <text class="section-title">小贴士</text>
+        <text class="tips-text">{{currentDish.tips}}</text>
+      </view>
+    </view>
+
+    <!-- 数据来源标注 -->
+    <view class="source-tag">
+      <text>{{resultData.source === 'llm' ? 'AI 生成' : '模板菜谱'}}</text>
+    </view>
+  </block>
+
+  <!-- ==================== 采购清单模式展示 ==================== -->
+  <block wx:if="{{resultData.items && resultData.items.length > 0}}">
+    <view class="card">
+      <view class="dish-header">
+        <text class="dish-name">{{resultData.dish_name}} - 采购清单</text>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 采购项列表 -->
+      <view class="shopping-list">
+        <view
+          class="shopping-item"
+          wx:for="{{resultData.items}}"
+          wx:key="index"
+        >
+          <view class="shopping-category">{{item.category}}</view>
+          <view class="shopping-info">
+            <text class="shopping-name">{{item.name}}</text>
+            <text class="shopping-amount">{{item.amount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 采购建议 -->
+      <view class="tips-section" wx:if="{{resultData.tips}}">
+        <text class="tips-text">{{resultData.tips}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 空状态 ==================== -->
+  <view class="empty-state" wx:if="{{!resultData || (!resultData.recipes && !resultData.items)}}">
+    <text class="empty-state-text">暂无菜谱数据</text>
+    <button class="btn-primary" style="margin-top: 24rpx;" bindtap="goBack">
+      返回录入食材
+    </button>
+  </view>
+
+  <!-- ==================== 底部操作栏 ==================== -->
+  <view class="bottom-actions" wx:if="{{resultData.recipes || resultData.items}}">
+    <button class="btn-secondary" bindtap="goBack" style="margin-right: 16rpx;">
+      重新录入
+    </button>
+    <button class="btn-primary" bindtap="goHome" style="flex: 1;">
+      返回首页
+    </button>
+  </view>
+</view>

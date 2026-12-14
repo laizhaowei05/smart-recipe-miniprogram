@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detect/detect",
+    "pages/text-input/text-input",
+    "pages/voice-input/voice-input",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#07C160",
+    "navigationBarTitleText": "AI智能食谱",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/text-input/text-input",
+        "text": "文字输入",
+        "iconPath": "images/text.png",
+        "selectedIconPath": "images/text-active.png"
+      },
+      {
+        "pagePath": "pages/voice-input/voice-input",
+        "text": "语音输入",
+        "iconPath": "images/voice.png",
+        "selectedIconPath": "images/voice-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,380 @@
+/**
+ * 菜谱结果页面 - result.wxss
+ * 菜品切换、材料列表、步骤展示、采购清单等样式
+ */
+
+/* ==================== 菜品切换 Tab ==================== */
+.dish-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-sm);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.dish-tab {
+  padding: 16rpx 32rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-md);
+  font-weight: 500;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  border: 2rpx solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.dish-tab:active {
+  transform: scale(0.95);
+}
+
+.dish-tab-active {
+  background: linear-gradient(135deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+}
+
+/* ==================== 菜品头部 ==================== */
+.dish-header {
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+.dish-header::after {
+  content: '';
+  position: absolute;
+  bottom: -12rpx;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, var(--color-primary-gradient-start), transparent);
+  border-radius: 2rpx;
+}
+
+.dish-name {
+  font-size: var(--font-title);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.dish-meta {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.meta-item {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+  padding: 8rpx 20rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-round);
+}
+
+/* ==================== 分区标题 ==================== */
+.section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  padding-left: var(--spacing-sm);
+}
+
+.section-title::before {
+  content: '';
+  width: 6rpx;
+  height: 24rpx;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-primary-dark));
+  border-radius: 3rpx;
+  margin-right: var(--spacing-sm);
+}
+
+/* ==================== 材料列表 ==================== */
+.ingredient-list {
+  padding-left: var(--spacing-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.ingredient-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, var(--color-primary-light), #E8F5E9);
+  border-radius: var(--radius-round);
+  border: 2rpx solid rgba(76, 175, 80, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.ingredient-item:active {
+  transform: scale(0.95);
+  background: var(--color-primary);
+}
+
+.ingredient-item:active .ingredient-text {
+  color: #FFFFFF;
+}
+
+.ingredient-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-right: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.ingredient-item:active .ingredient-dot {
+  background: #FFFFFF;
+}
+
+.ingredient-text {
+  font-size: var(--font-md);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ==================== 步骤列表 ==================== */
+.step-list {
+  padding-left: var(--spacing-sm);
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 2rpx solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.step-item:last-child {
+  border-bottom: none;
+}
+
+.step-item:active {
+  background: rgba(76, 175, 80, 0.03);
+  padding-left: var(--spacing-sm);
+}
+
+.step-number {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+  color: #FFFFFF;
+  font-size: var(--font-md);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+  position: relative;
+}
+
+.step-number::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+  border-radius: 50%;
+}
+
+.step-text {
+  font-size: var(--font-lg);
+  color: var(--color-text);
+  line-height: 1.7;
+  flex: 1;
+  padding-top: 4rpx;
+}
+
+/* ==================== 小贴士 ==================== */
+.tips-section {
+  background: linear-gradient(135deg, var(--color-primary-light), #FFF3E0);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  border: 2rpx solid rgba(76, 175, 80, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.tips-section::before {
+  content: '💡';
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  font-size: 48rpx;
+  opacity: 0.3;
+}
+
+.tips-text {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* ==================== 采购清单 ==================== */
+.shopping-list {
+  margin-bottom: var(--spacing-lg);
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 2rpx solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.shopping-item:last-child {
+  border-bottom: none;
+}
+
+.shopping-item:active {
+  background: rgba(76, 175, 80, 0.03);
+  padding-left: var(--spacing-sm);
+}
+
+.shopping-category {
+  background: linear-gradient(135deg, var(--color-primary-light), #D8F5DC);
+  color: var(--color-primary);
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
+  border: 2rpx solid rgba(76, 175, 80, 0.2);
+}
+
+.shopping-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shopping-name {
+  font-size: var(--font-lg);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.shopping-amount {
+  font-size: var(--font-md);
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-round);
+}
+
+/* ==================== 来源标注 ==================== */
+.source-tag {
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+.source-tag text {
+  font-size: var(--font-sm);
+  color: var(--color-text-placeholder);
+  background: var(--color-bg);
+  padding: 8rpx 24rpx;
+  border-radius: var(--radius-round);
+}
+
+/* ==================== 底部操作栏 ==================== */
+.bottom-actions {
+  display: flex;
+  margin-top: var(--spacing-xl);
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  position: sticky;
+  bottom: 0;
+  background: rgba(248, 250, 252, 0.95);
+  backdrop-filter: blur(20rpx);
+  padding-top: var(--spacing-lg);
+  margin: 0 calc(-1 * var(--spacing-lg));
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+  border-top: 2rpx solid var(--color-border-light);
+}
+
+.bottom-actions .btn-secondary {
+  flex: 1;
+  margin-right: var(--spacing-md);
+}
+
+.bottom-actions .btn-primary {
+  flex: 2;
+}
+
+/* ==================== 动画效果 ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.dish-tabs {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.step-item {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.step-item:nth-child(1) { animation-delay: 0s; }
+.step-item:nth-child(2) { animation-delay: 0.1s; }
+.step-item:nth-child(3) { animation-delay: 0.2s; }
+.step-item:nth-child(4) { animation-delay: 0.3s; }
+.step-item:nth-child(5) { animation-delay: 0.4s; }
+.step-item:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dish-tab {
+  animation: slideIn 0.3s ease-out;
+}
+
+.dish-tab:nth-child(1) { animation-delay: 0s; }
+.dish-tab:nth-child(2) { animation-delay: 0.05s; }
+.dish-tab:nth-child(3) { animation-delay: 0.1s; }
+.dish-tab:nth-child(4) { animation-delay: 0.15s; }

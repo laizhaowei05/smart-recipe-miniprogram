@@ -1,0 +1,309 @@
+/**
+ * 语音输入页面 - voice-input.wxss
+ * 录音按钮、声波动效、识别结果展示等样式
+ */
+
+/* ==================== 页面标题区域 ==================== */
+.page-header {
+  margin-bottom: var(--spacing-lg);
+  padding-top: var(--spacing-sm);
+}
+
+.page-title {
+  font-size: var(--font-title);
+  font-weight: 800;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.page-desc {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+/* ==================== 录音区域 ==================== */
+.record-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+  position: relative;
+}
+
+/* ==================== 声波动效 ==================== */
+.wave-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160rpx;
+  margin-bottom: var(--spacing-xl);
+  gap: 12rpx;
+  position: relative;
+}
+
+.wave-bar {
+  width: 12rpx;
+  height: 40rpx;
+  background: linear-gradient(180deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+  border-radius: 6rpx;
+  transition: all 0.15s ease;
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+}
+
+.wave-animate {
+  animation: waveAnim 0.8s ease-in-out infinite;
+}
+
+.wave-animate:nth-child(1) { animation-delay: 0s; }
+.wave-animate:nth-child(2) { animation-delay: 0.1s; }
+.wave-animate:nth-child(3) { animation-delay: 0.2s; }
+.wave-animate:nth-child(4) { animation-delay: 0.3s; }
+.wave-animate:nth-child(5) { animation-delay: 0.4s; }
+.wave-animate:nth-child(6) { animation-delay: 0.5s; }
+.wave-animate:nth-child(7) { animation-delay: 0.6s; }
+
+@keyframes waveAnim {
+  0%, 100% { 
+    height: 30rpx; 
+    opacity: 0.6;
+  }
+  50% { 
+    height: 120rpx; 
+    opacity: 1;
+  }
+}
+
+/* ==================== 录音状态 ==================== */
+.record-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.record-status-text {
+  font-size: var(--font-lg);
+  color: var(--color-primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.record-status-text::before {
+  content: '';
+  width: 16rpx;
+  height: 16rpx;
+  background: var(--color-danger);
+  border-radius: 50%;
+  margin-right: 12rpx;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.record-timer {
+  font-size: var(--font-lg);
+  color: var(--color-text-secondary);
+  margin-top: 8rpx;
+  font-weight: 600;
+}
+
+/* ==================== 录音按钮 ==================== */
+.record-btn-wrapper {
+  position: relative;
+  margin-bottom: var(--spacing-xl);
+}
+
+.record-btn {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 8rpx 32rpx rgba(76, 175, 80, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.record-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+  border-radius: 50%;
+}
+
+.record-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.record-btn:active,
+.record-btn-active {
+  transform: scale(1.05);
+  box-shadow: 0 0 50rpx rgba(76, 175, 80, 0.6);
+}
+
+.record-btn-active::after {
+  animation: ripple 1.5s ease-out infinite;
+}
+
+@keyframes ripple {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+  }
+  100% {
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+  }
+}
+
+.record-btn-icon {
+  font-size: 72rpx;
+  margin-bottom: 12rpx;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.record-btn-active .record-btn-icon {
+  animation: bounce 0.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.record-btn-text {
+  font-size: var(--font-md);
+  color: #FFFFFF;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.record-hint {
+  font-size: var(--font-md);
+  color: var(--color-text-placeholder);
+  text-align: center;
+  max-width: 80%;
+}
+
+/* ==================== 识别文字 ==================== */
+.recognized-text-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-bg) 0%, #F0F0F0 100%);
+  border-radius: var(--radius-xl);
+  border: 2rpx solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.recognized-text-box:active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.recognized-text {
+  flex: 1;
+  font-size: var(--font-lg);
+  color: var(--color-text);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.edit-hint {
+  font-size: var(--font-sm);
+  color: var(--color-info);
+  flex-shrink: 0;
+  margin-left: var(--spacing-md);
+  padding: 8rpx 20rpx;
+  background: rgba(33, 150, 243, 0.1);
+  border-radius: var(--radius-round);
+}
+
+/* ==================== 解析结果 ==================== */
+.parsed-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-lg);
+}
+
+.parsed-tags .tag {
+  position: relative;
+}
+
+.parsed-tags .tag::after {
+  content: '✕';
+  margin-left: 8rpx;
+  font-size: var(--font-xs);
+  opacity: 0.7;
+}
+
+.result-actions-bottom {
+  display: flex;
+  margin-top: var(--spacing-md);
+}
+
+.result-actions-bottom .btn-secondary {
+  flex: 1;
+  margin-right: var(--spacing-md);
+}
+
+.result-actions-bottom .btn-primary {
+  flex: 2;
+}
+
+/* ==================== 动画效果 ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+  animation-delay: 0.3s;
+}

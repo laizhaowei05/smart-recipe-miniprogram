@@ -1,0 +1,450 @@
+/**
+ * AI食谱小程序 - 全局样式表
+ * 定义全局 CSS 变量、通用类名和基础组件样式
+ */
+
+/* ==================== 全局 CSS 变量 ==================== */
+page {
+  /* 主题色 - 更现代的渐变配色 */
+  --color-primary: #4CAF50;
+  --color-primary-light: #E8F5E9;
+  --color-primary-dark: #388E3C;
+  --color-primary-gradient-start: #66BB6A;
+  --color-primary-gradient-end: #43A047;
+  
+  /* 辅助色 */
+  --color-accent: #FF9800;
+  --color-accent-light: #FFF3E0;
+  
+  /* 功能色 */
+  --color-warning: #FF9500;
+  --color-danger: #F44336;
+  --color-info: #2196F3;
+  --color-success: #4CAF50;
+  
+  /* 文本色 - 更丰富的层次 */
+  --color-text: #1A1A1A;
+  --color-text-secondary: #555555;
+  --color-text-placeholder: #999999;
+  --color-text-light: #AAAAAA;
+  
+  /* 背景色 - 更细腻的渐变 */
+  --color-bg: #F8FAFC;
+  --color-bg-white: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-gradient-start: #F0F4F8;
+  --color-bg-gradient-end: #E8EEF4;
+  
+  /* 边框色 */
+  --color-border: #E0E0E0;
+  --color-border-light: #F0F0F0;
+  
+  /* 圆角 - 更圆润 */
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 36rpx;
+  --radius-round: 999rpx;
+  
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+  --spacing-xxl: 64rpx;
+  
+  /* 字体大小 */
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-md: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-xxl: 44rpx;
+  --font-title: 56rpx;
+  
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  
+  /* 过渡 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* 基础设置 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  background: linear-gradient(180deg, var(--color-bg-gradient-start) 0%, var(--color-bg-gradient-end) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ==================== 通用容器 ==================== */
+.container {
+  padding: var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ==================== 卡片样式 - 现代化设计 ==================== */
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  border: 2rpx solid var(--color-border-light);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+}
+
+.card-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  padding-left: var(--spacing-md);
+}
+
+.card-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 24rpx;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-primary-dark));
+  border-radius: 3rpx;
+}
+
+.card-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ==================== 按钮样式 - 现代化设计 ==================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary-gradient-start) 0%, var(--color-primary-gradient-end) 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-round);
+  padding: 24rpx 60rpx;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+}
+
+.btn-primary:active::before {
+  left: 100%;
+}
+
+.btn-secondary {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2rpx solid var(--color-border);
+  border-radius: var(--radius-round);
+  padding: 20rpx 40rpx;
+  font-size: var(--font-md);
+  font-weight: 500;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-secondary:active {
+  background: var(--color-border-light);
+  border-color: var(--color-primary);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-round);
+  padding: 20rpx 40rpx;
+  font-size: var(--font-md);
+  font-weight: 500;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.btn-outline:active {
+  background: var(--color-primary-light);
+}
+
+/* ==================== 标签样式 - 现代化设计 ==================== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 28rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  margin-right: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, #D8F5DC 100%);
+  color: var(--color-primary);
+  border: 2rpx solid rgba(76, 175, 80, 0.15);
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%);
+}
+
+.tag:active {
+  transform: scale(0.95);
+}
+
+.tag-active {
+  background: linear-gradient(135deg, var(--color-primary-gradient-start) 0%, var(--color-primary-gradient-end) 100%);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+}
+
+.tag-active::before {
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+}
+
+/* ==================== 输入框样式 - 现代化设计 ==================== */
+.input-field {
+  width: 100%;
+  padding: 24rpx 28rpx;
+  border: 2rpx solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-md);
+  box-sizing: border-box;
+  background: var(--color-bg-white);
+  transition: all var(--transition-fast);
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 6rpx rgba(76, 175, 80, 0.1);
+}
+
+.textarea-field {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 24rpx 28rpx;
+  border: 2rpx solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-md);
+  box-sizing: border-box;
+  background: var(--color-bg-white);
+  line-height: 1.6;
+  transition: all var(--transition-fast);
+}
+
+.textarea-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 6rpx rgba(76, 175, 80, 0.1);
+}
+
+/* ==================== 加载动画 - 更优雅 ==================== */
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  backdrop-filter: blur(10px);
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.1);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+
+.loading-spinner::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  height: 20rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #FFFFFF;
+  font-size: var(--font-md);
+  margin-top: var(--spacing-lg);
+  font-weight: 500;
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-state-icon {
+  font-size: 100rpx;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  color: var(--color-text-placeholder);
+  font-size: var(--font-md);
+  margin-top: var(--spacing-sm);
+}
+
+/* ==================== 分隔线 ==================== */
+.divider {
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+  margin: var(--spacing-lg) 0;
+}
+
+/* ==================== 文字省略 ==================== */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== 渐变文字 ==================== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-gradient-start), var(--color-primary-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==================== 毛玻璃效果 ==================== */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+}
+
+/* ==================== 悬浮动画 ==================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ==================== 脉冲动画 ==================== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pulse-animation {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ==================== 淡入动画 ==================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ==================== 缩放动画 ==================== */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* ==================== 弹跳动画 ==================== */
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.bounce-animation {
+  animation: bounce 0.3s ease;
+}

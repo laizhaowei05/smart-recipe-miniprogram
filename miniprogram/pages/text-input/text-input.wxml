@@ -1,0 +1,124 @@
+<!--
+  文本输入页面 - text-input.wxml
+  功能：支持手动输入食材或菜品名称
+       提供两大模式切换：「我有什么食材」和「我想吃什么菜」
+       快捷标签一键填充、批量文本自动拆分、忌口筛选
+-->
+
+<view class="container">
+  <!-- ==================== 模式切换 Tab ==================== -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentMode === 'ingredient' ? 'tab-active' : ''}}"
+      bindtap="switchMode"
+      data-mode="ingredient"
+    >
+      我有什么食材
+    </view>
+    <view
+      class="tab-item {{currentMode === 'dish' ? 'tab-active' : ''}}"
+      bindtap="switchMode"
+      data-mode="dish"
+    >
+      我想吃什么菜
+    </view>
+  </view>
+
+  <!-- ==================== 食材输入模式 ==================== -->
+  <view wx:if="{{currentMode === 'ingredient'}}">
+    <!-- 文本输入框 -->
+    <view class="card">
+      <view class="card-title">输入食材</view>
+      <view class="card-desc">多个食材用逗号分隔，如：番茄，鸡蛋，土豆</view>
+      <textarea
+        class="textarea-field"
+        placeholder="请输入食材名称，多个用逗号分隔..."
+        value="{{inputText}}"
+        bindinput="onInputChange"
+        maxlength="200"
+        auto-height
+      />
+      <view class="input-footer">
+        <text class="char-count">{{inputText.length}}/200</text>
+        <button class="btn-primary btn-small" bindtap="parseIngredients">
+          解析食材
+        </button>
+      </view>
+    </view>
+
+    <!-- 快捷标签区域 -->
+    <view class="card">
+      <view class="card-title">快捷选择</view>
+      <view class="quick-tags">
+        <view
+          class="tag {{quickTags[item] ? 'tag-active' : ''}}"
+          wx:for="{{ingredientCategories}}"
+          wx:key="index"
+          bindtap="toggleQuickTag"
+          data-name="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 忌口设置 -->
+    <view class="card">
+      <view class="card-title">忌口设置（可选）</view>
+      <view class="card-desc">勾选不吃的食材，生成菜谱时将自动排除</view>
+      <view class="quick-tags">
+        <view
+          class="tag {{avoidList[item] ? 'tag-active avoid-active' : ''}}"
+          wx:for="{{ingredientCategories}}"
+          wx:key="index"
+          bindtap="toggleAvoid"
+          data-name="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 菜品输入模式 ==================== -->
+  <view wx:if="{{currentMode === 'dish'}}">
+    <view class="card">
+      <view class="card-title">输入菜品名称</view>
+      <view class="card-desc">输入想吃的菜名，系统生成采购清单</view>
+      <input
+        class="input-field"
+        placeholder="如：番茄炒蛋、红烧土豆..."
+        value="{{dishInput}}"
+        bindinput="onDishInput"
+        maxlength="50"
+      />
+      <button class="btn-primary" style="margin-top: 24rpx;" bindtap="generateShoppingList">
+        生成采购清单
+      </button>
+    </view>
+  </view>
+
+  <!-- ==================== 已解析的食材展示 ==================== -->
+  <view class="card" wx:if="{{parsedIngredients.length > 0}}">
+    <view class="card-title">解析结果 ({{parsedIngredients.length}})</view>
+    <view class="parsed-tags">
+      <view
+        class="tag"
+        wx:for="{{parsedIngredients}}"
+        wx:key="index"
+        bindtap="removeParsed"
+        data-index="{{index}}"
+      >
+        {{item}} ✕
+      </view>
+    </view>
+    <view class="result-actions-bottom">
+      <button class="btn-secondary" style="margin-right: 16rpx;" bindtap="clearParsed">
+        清空
+      </button>
+      <button class="btn-primary" style="flex: 1;" bindtap="confirmAndGenerate">
+        确认并生成菜谱
+      </button>
+    </view>
+  </view>
+</view>

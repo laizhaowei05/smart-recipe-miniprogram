@@ -1,0 +1,103 @@
+<!--
+  图片识别页面 - detect.wxml
+  功能：支持拍照或从相册选择图片，上传到后端进行 YOLO 识别
+       展示识别结果（食材名称、置信度），支持手动修正和删除
+-->
+
+<view class="container">
+  <!-- ==================== 页面标题 ==================== -->
+  <view class="page-header">
+    <text class="page-title">拍照识别食材</text>
+    <text class="page-desc">拍摄或选择食材图片，AI 自动识别食材种类</text>
+  </view>
+
+  <!-- ==================== 图片上传区域 ==================== -->
+  <view class="upload-section">
+    <!-- 已选择图片时展示预览 -->
+    <view class="image-preview" wx:if="{{imagePath}}">
+      <image
+        class="preview-image"
+        src="{{imagePath}}"
+        mode="aspectFill"
+        bindtap="previewImage"
+      />
+      <!-- 重新选择按钮 -->
+      <view class="reselect-btn" bindtap="chooseImage">重新选择</view>
+    </view>
+
+    <!-- 未选择图片时展示上传入口 -->
+    <view class="upload-area" wx:else bindtap="chooseImage">
+      <text class="upload-icon">📷</text>
+      <text class="upload-text">点击拍照或选择图片</text>
+      <text class="upload-hint">支持 JPG/PNG/BMP 格式</text>
+    </view>
+  </view>
+
+  <!-- ==================== 操作按钮 ==================== -->
+  <view class="action-buttons" wx:if="{{imagePath && !loading}}">
+    <button class="btn-primary" bindtap="startDetect">
+      开始识别
+    </button>
+  </view>
+
+  <!-- ==================== 识别结果区域 ==================== -->
+  <view class="card" wx:if="{{detections.length > 0}}">
+    <view class="card-title">识别结果</view>
+    <view class="card-desc">点击食材可移除，确认无误后点击下方按钮</view>
+
+    <!-- 识别结果列表 -->
+    <view class="result-list">
+      <view
+        class="result-item"
+        wx:for="{{detections}}"
+        wx:key="index"
+      >
+        <view class="result-info">
+          <text class="result-name">{{item.ingredient}}</text>
+          <text class="result-confidence">置信度: {{item.confidencePercent}}</text>
+        </view>
+        <view class="result-actions">
+          <!-- 移除按钮 -->
+          <text
+            class="action-btn remove-btn"
+            bindtap="removeDetection"
+            data-index="{{index}}"
+          >移除</text>
+          <!-- 编辑按钮 -->
+          <text
+            class="action-btn edit-btn"
+            bindtap="editDetection"
+            data-index="{{index}}"
+          >修改</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 确认并添加更多按钮 -->
+    <view class="result-actions-bottom">
+      <button class="btn-secondary" bindtap="addMoreIngredients" style="margin-right: 16rpx;">
+        继续添加
+      </button>
+      <button class="btn-primary" bindtap="confirmAndGenerate" style="flex: 1;">
+        确认并生成菜谱
+      </button>
+    </view>
+  </view>
+
+  <!-- ==================== 未识别到食材的提示 ==================== -->
+  <view class="card" wx:if="{{detectDone && detections.length === 0}}">
+    <view class="empty-state">
+      <text class="empty-state-text">未检测到食材</text>
+      <text class="empty-state-text">建议更换图片清晰度或使用文字输入</text>
+      <button class="btn-secondary" style="margin-top: 24rpx;" bindtap="goToTextInput">
+        改用文字输入
+      </button>
+    </view>
+  </view>
+
+  <!-- ==================== 加载状态 ==================== -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在识别中...</text>
+  </view>
+</view>

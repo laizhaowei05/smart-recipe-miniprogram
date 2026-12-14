@@ -1,0 +1,130 @@
+<!--
+  首页 - index.wxml
+  功能：展示应用入口，提供三种食材录入方式（图片/文字/语音）的导航入口
+       展示当前已识别的食材列表和快捷操作
+-->
+
+<view class="container">
+  <!-- ==================== 顶部欢迎区域 ==================== -->
+  <view class="header-section">
+    <view class="app-icon">
+      <text class="app-icon-text">🍳</text>
+    </view>
+    <view class="app-title">AI 智能食谱</view>
+    <view class="app-subtitle">拍照 / 打字 / 说话，三种方式轻松获取菜谱</view>
+  </view>
+
+  <!-- ==================== 三种录入方式入口卡片 ==================== -->
+  <view class="entry-cards">
+    <!-- 图片识别入口 -->
+    <view class="entry-card" bindtap="goToDetect">
+      <view class="entry-icon-wrapper">
+        <text class="entry-icon">📷</text>
+      </view>
+      <view class="entry-info">
+        <text class="entry-title">拍照识别</text>
+        <text class="entry-desc">拍摄食材照片，AI 自动识别</text>
+      </view>
+      <text class="entry-arrow">→</text>
+    </view>
+
+    <!-- 文字输入入口 -->
+    <view class="entry-card" bindtap="goToTextInput">
+      <view class="entry-icon-wrapper">
+        <text class="entry-icon">✏️</text>
+      </view>
+      <view class="entry-info">
+        <text class="entry-title">文字输入</text>
+        <text class="entry-desc">手动输入食材或菜品名称</text>
+      </view>
+      <text class="entry-arrow">→</text>
+    </view>
+
+    <!-- 语音输入入口 -->
+    <view class="entry-card" bindtap="goToVoiceInput">
+      <view class="entry-icon-wrapper">
+        <text class="entry-icon">🎤</text>
+      </view>
+      <view class="entry-info">
+        <text class="entry-title">语音口述</text>
+        <text class="entry-desc">长按录音，语音自动转文字</text>
+      </view>
+      <text class="entry-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- ==================== 当前食材展示区域 ==================== -->
+  <view class="card" wx:if="{{ingredients.length > 0}}">
+    <view class="card-title">当前食材 ({{ingredients.length}})</view>
+    <view class="ingredient-tags">
+      <!-- 遍历展示所有已识别的食材标签 -->
+      <view
+        class="tag"
+        wx:for="{{ingredients}}"
+        wx:key="index"
+        bindtap="removeIngredient"
+        data-index="{{index}}"
+      >
+        {{item}} ✕
+      </view>
+    </view>
+    <!-- 生成菜谱按钮 -->
+    <button class="btn-primary generate-btn" bindtap="generateRecipe">
+      生成菜谱
+    </button>
+  </view>
+
+  <!-- ==================== 空状态提示 ==================== -->
+  <view class="card empty-state-wrapper" wx:if="{{ingredients.length === 0}}">
+    <text class="empty-state-icon">🥗</text>
+    <text class="empty-state-title">还没有添加食材哦</text>
+    <text class="empty-state-desc">选择上方任意方式开始录入吧</text>
+  </view>
+
+  <!-- ==================== 偏好设置区域 ==================== -->
+  <view class="card">
+    <view class="card-title">烹饪偏好</view>
+
+    <!-- 用餐人数 -->
+    <view class="preference-row">
+      <text class="preference-label">用餐人数</text>
+      <view class="stepper">
+        <text class="stepper-btn" bindtap="decreaseServings">−</text>
+        <text class="stepper-value">{{preferences.servings}}人</text>
+        <text class="stepper-btn" bindtap="increaseServings">+</text>
+      </view>
+    </view>
+
+    <!-- 口味选择 -->
+    <view class="preference-row">
+      <text class="preference-label">口味</text>
+      <view class="preference-options">
+        <view
+          class="tag {{preferences.taste === item ? 'tag-active' : ''}}"
+          wx:for="{{tasteOptions}}"
+          wx:key="index"
+          bindtap="selectTaste"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 难度选择 -->
+    <view class="preference-row">
+      <text class="preference-label">难度</text>
+      <view class="preference-options">
+        <view
+          class="tag {{preferences.difficulty === item ? 'tag-active' : ''}}"
+          wx:for="{{difficultyOptions}}"
+          wx:key="index"
+          bindtap="selectDifficulty"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

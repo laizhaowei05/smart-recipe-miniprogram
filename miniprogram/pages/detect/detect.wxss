@@ -1,0 +1,295 @@
+/**
+ * 图片识别页面 - detect.wxss
+ * 上传区域、预览图、识别结果列表、加载动画等样式
+ */
+
+/* ==================== 页面标题区域 ==================== */
+.page-header {
+  margin-bottom: var(--spacing-lg);
+  padding-top: var(--spacing-sm);
+}
+
+.page-title {
+  font-size: var(--font-title);
+  font-weight: 800;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.page-desc {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+/* ==================== 上传区域 ==================== */
+.upload-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 420rpx;
+  background: var(--color-bg-card);
+  border: 4rpx dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.03) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.upload-area:active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  transform: scale(0.99);
+}
+
+.upload-area:active::before {
+  opacity: 1;
+}
+
+.upload-icon {
+  font-size: 96rpx;
+  margin-bottom: var(--spacing-md);
+  transition: all var(--transition-normal);
+}
+
+.upload-area:active .upload-icon {
+  transform: scale(1.1);
+}
+
+.upload-text {
+  font-size: var(--font-lg);
+  color: var(--color-text);
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+}
+
+.upload-hint {
+  font-size: var(--font-sm);
+  color: var(--color-text-placeholder);
+}
+
+/* ==================== 图片预览 ==================== */
+.image-preview {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.preview-image {
+  width: 100%;
+  height: 420rpx;
+  border-radius: var(--radius-xl);
+}
+
+.reselect-btn {
+  position: absolute;
+  bottom: 24rpx;
+  right: 24rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  padding: 12rpx 32rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  backdrop-filter: blur(10rpx);
+  transition: all var(--transition-fast);
+}
+
+.reselect-btn:active {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(0.95);
+}
+
+/* ==================== 操作按钮 ==================== */
+.action-buttons {
+  margin-bottom: var(--spacing-lg);
+}
+
+.action-buttons .btn-primary {
+  width: 100%;
+}
+
+/* ==================== 识别结果列表 ==================== */
+.card-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.result-list {
+  margin-bottom: var(--spacing-lg);
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 2rpx solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-item:active {
+  background: rgba(76, 175, 80, 0.03);
+  padding-left: var(--spacing-sm);
+}
+
+.result-info {
+  flex: 1;
+}
+
+.result-name {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.result-confidence {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  display: block;
+}
+
+
+.result-confidence span {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.result-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.action-btn {
+  padding: 12rpx 28rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-md);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.remove-btn {
+  background: linear-gradient(135deg, #FFF0F0, #FFEBEE);
+  color: var(--color-danger);
+  border: 2rpx solid rgba(244, 67, 54, 0.2);
+}
+
+.remove-btn:active {
+  background: var(--color-danger);
+  color: #FFFFFF;
+  transform: scale(0.95);
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, var(--color-primary-light), #D8F5DC);
+  color: var(--color-primary);
+  border: 2rpx solid rgba(76, 175, 80, 0.2);
+}
+
+.edit-btn:active {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  transform: scale(0.95);
+}
+
+.result-actions-bottom {
+  display: flex;
+  margin-top: var(--spacing-md);
+}
+
+.result-actions-bottom .btn-secondary {
+  flex: 1;
+  margin-right: var(--spacing-md);
+}
+
+.result-actions-bottom .btn-primary {
+  flex: 2;
+}
+
+/* ==================== 加载动画 ==================== */
+.loading-spinner {
+  width: 90rpx;
+  height: 90rpx;
+  border: 8rpx solid rgba(255, 255, 255, 0.1);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+
+.loading-spinner::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24rpx;
+  height: 24rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== 检测动画 ==================== */
+@keyframes detectPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+.detect-pulse {
+  animation: detectPulse 2s ease-in-out infinite;
+}
+
+/* ==================== 卡片进入动画 ==================== */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card.animate-in {
+  animation: slideUp 0.5s ease-out;
+}

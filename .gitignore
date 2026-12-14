@@ -1,0 +1,61 @@
+# ==================== AI食谱项目 .gitignore ====================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# --- 虚拟环境 ---
+venv/
+env/
+.venv/
+
+# --- 环境变量（严禁提交密钥）---
+.env
+.env.local
+
+# --- 上传的临时文件 ---
+uploads/*
+!uploads/.gitkeep
+
+# --- 日志文件 ---
+*.log
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- YOLO 训练产物 ---
+runs/
+*.pt
+*.onnx
+*.weights
+
+# --- 微信小程序 ---
+node_modules/
+miniprogram_npm/
+
+# --- 后端上传目录（各层级）---
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# --- pip / torch 编译缓存（临时产物）---
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+torchinductor_*/
+*.whl
+
+# --- Windows 设备名残留文件 ---
+nul
