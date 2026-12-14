@@ -59,3 +59,9 @@ torchinductor_*/
 
 # --- Windows 设备名残留文件 ---
 nul
+
+# --- 截图工具临时日志 ---
+*.log.err
+
+# --- GitHub 发布快照副本（本地）---
+.gh-publish/
